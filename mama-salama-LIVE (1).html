@@ -1,0 +1,3440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SEO -->
+<title>Maternal Support Network — Maternal Health Emergency & Financial Support for Rural Kenya</title>
+<meta name="description" content="Maternal Support Network helps expectant mothers in rural Kenya get emergency help fast, track labour safely, and prepare financially for childbirth — by voice, SMS and USSD, even without internet.">
+<meta name="keywords" content="maternal health Kenya, pregnancy emergency, contraction timer, Linda Mama, SHA SHIF, m-mama transport, rural maternal care, community health worker">
+<meta name="author" content="Maternal Support Network">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mamasalama.example/">
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maternal Support Network — Safer Pregnancies, Stronger Families">
+<meta property="og:description" content="Emergency response, labour monitoring and financial preparedness for expectant mothers in low-resource communities. Works on basic phones.">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7d2e46">
+<!-- Structured data for SEO -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Maternal Support Network",
+  "applicationCategory":"HealthApplication",
+  "operatingSystem":"Web, USSD, SMS, Voice",
+  "description":"Maternal health emergency response, labour monitoring and financial support assistant for rural and underserved communities in Kenya.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KES"},
+  "audience":{"@type":"Audience","audienceType":"Expectant mothers, community health workers, midwives"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#7d2e46;          /* warm maternal plum */
+    --plum-deep:#5c1f33;
+    --rose:#c75d7a;
+    --blush:#f4dde3;
+    --gold:#e0a44e;
+    --teal:#2f7d78;          /* calm clinical teal */
+    --teal-deep:#1f5a56;
+    --cream:#fbf4ef;
+    --cream-dim:#f0e4da;
+    --ink:#2a1f23;
+    --ink-soft:#6b5a60;
+    --emergency:#cf2f3e;
+    --emergency-deep:#9e1f2b;
+    --safe:#2f7d56;
+    --warn:#d98324;
+    --card:#fffaf6;
+    --line:#e6d6cc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Outfit',sans-serif;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(199,93,122,.10), transparent 32%),
+      radial-gradient(circle at 88% 94%, rgba(47,125,120,.10), transparent 36%),
+      var(--cream);
+    color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;line-height:1.13;letter-spacing:-.01em}
+  .shell{display:flex;min-height:100vh}
+  /* sidebar */
+  .side{width:258px;flex-shrink:0;background:linear-gradient(170deg,var(--plum-deep),var(--plum));
+    color:var(--blush);padding:26px 18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+  .brand .glyph{width:44px;height:44px;border-radius:14px;background:var(--gold);position:relative;flex-shrink:0;box-shadow:0 4px 16px rgba(0,0,0,.3);display:grid;place-items:center;font-size:1.4rem}
+  .brand b{font-family:'Fraunces',serif;font-size:1.32rem;display:block;line-height:1;color:#fff}
+  .brand span{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+  .tagline{font-size:.72rem;opacity:.78;margin:14px 4px 20px;font-style:italic;border-left:2px solid var(--gold);padding-left:9px}
+  .navhead{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55;margin:18px 8px 7px}
+  nav button{width:100%;text-align:left;background:none;border:none;color:var(--blush);
+    font-family:'Outfit';font-size:.9rem;padding:10px 12px;border-radius:9px;cursor:pointer;
+    display:flex;align-items:center;gap:10px;margin-bottom:3px;transition:.18s;opacity:.86}
+  nav button:hover{background:rgba(255,255,255,.1);opacity:1}
+  nav button.on{background:var(--gold);color:var(--plum-deep);font-weight:600;opacity:1}
+  nav .ic{width:20px;text-align:center;font-size:1rem}
+  .sos{margin-top:18px;width:100%;background:var(--emergency);color:#fff;border:none;border-radius:12px;
+    padding:14px;font-family:'Fraunces';font-weight:700;font-size:1.02rem;cursor:pointer;box-shadow:0 4px 16px rgba(207,47,62,.45);transition:.15s;line-height:1.2}
+  .sos:hover{background:var(--emergency-deep)}
+  .sos small{display:block;font-family:Outfit;font-weight:400;font-size:.68rem;opacity:.9;margin-top:2px}
+  /* main */
+  .main{flex:1;min-width:0}
+  .topbar{background:var(--card);border-bottom:1px solid var(--line);padding:13px 30px;
+    display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;backdrop-filter:blur(6px)}
+  .who{display:flex;align-items:center;gap:11px}
+  .av{width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:600;font-size:.8rem}
+  .seg{display:flex;gap:4px;background:var(--cream-dim);padding:4px;border-radius:10px;flex-wrap:wrap}
+  .seg button{border:none;background:none;padding:6px 11px;border-radius:7px;font-family:'Outfit';font-size:.76rem;cursor:pointer;color:var(--ink-soft);font-weight:500}
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .wrap{padding:28px;max-width:1180px;margin:0 auto}
+  .page{display:none;animation:fade .4s ease}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:7px}
+  .ph1{font-size:2.1rem;margin-bottom:6px}
+  .lead{color:var(--ink-soft);max-width:640px;margin-bottom:22px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  a.card{transition:.18s}
+  a.card:hover{border-color:var(--plum);box-shadow:0 4px 14px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .card.tint{background:linear-gradient(160deg,#fff,#fbf0ea)}
+  .stat .n{font-family:'Fraunces';font-size:2rem;font-weight:600;line-height:1;color:var(--plum)}
+  .stat .l{font-size:.74rem;color:var(--ink-soft);margin-top:5px;text-transform:uppercase;letter-spacing:.07em}
+  .stat .d{font-size:.72rem;margin-top:8px;display:inline-block;padding:2px 8px;border-radius:20px;font-weight:600}
+  .up{background:#e3f0e8;color:var(--safe)}.dn{background:#f7e2e0;color:var(--emergency)}
+  .pill{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.05em;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+  .badge-good{background:#e3f0e8;color:var(--safe)}.badge-warn{background:#f8edd8;color:var(--warn)}
+  .badge-bad{background:#f7e2e0;color:var(--emergency)}.badge-ink{background:var(--cream-dim);color:var(--ink-soft)}
+  .btn{font-family:'Outfit';font-weight:600;font-size:.85rem;padding:10px 18px;border-radius:11px;border:none;cursor:pointer;transition:.18s}
+  .btn-p{background:var(--plum);color:var(--blush)}.btn-p:hover{background:var(--plum-deep)}
+  .btn-t{background:var(--teal);color:#fff}.btn-t:hover{background:var(--teal-deep)}
+  .btn-o{background:none;border:1.5px solid var(--line);color:var(--ink)}.btn-o:hover{border-color:var(--plum)}
+  .btn-d{background:var(--emergency);color:#fff}.btn-d:hover{background:var(--emergency-deep)}
+  .btn-lg{padding:15px 26px;font-size:1rem;border-radius:13px}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  th{text-align:left;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:9px 10px;border-bottom:2px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid var(--cream-dim)}
+  tr:hover td{background:#fbf2ec}
+  .sec-title{font-size:1.3rem;margin:28px 0 14px;display:flex;align-items:center;gap:10px}
+  .sec-title::before{content:"";width:5px;height:22px;background:var(--gold);border-radius:3px}
+  .muted{color:var(--ink-soft);font-size:.86rem}
+  .kbar{height:9px;border-radius:6px;background:var(--cream-dim);overflow:hidden;margin-top:6px}
+  .kbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--rose),var(--gold))}
+  .framework{border-left:4px solid var(--rose);padding:13px 16px;background:#fbf0ea;border-radius:0 10px 10px 0;margin-bottom:13px}
+  .framework b{font-family:'Fraunces';color:var(--plum)}
+  .chip{display:inline-flex;gap:6px;align-items:center;font-size:.72rem;background:var(--cream-dim);padding:5px 11px;border-radius:20px;margin:0 5px 6px 0}
+  .ack{font-size:.75rem;color:var(--ink-soft);border-top:1px dashed var(--line);margin-top:24px;padding-top:14px}
+  .foot{text-align:center;padding:28px;color:var(--ink-soft);font-size:.78rem}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;line-height:1.7}
+  .doc h2{font-size:1.5rem;margin:0 0 4px}.doc h3{font-size:1.08rem;margin:24px 0 8px;color:var(--plum)}
+  .doc p{margin-bottom:11px}.doc ul{margin:0 0 12px 20px}.doc li{margin-bottom:5px}
+  /* hero */
+  .hero{background:linear-gradient(150deg,var(--plum),var(--plum-deep) 70%);border-radius:20px;padding:34px;color:var(--blush);position:relative;overflow:hidden;margin-bottom:20px}
+  .hero::after{content:"🤰";position:absolute;right:-10px;bottom:-20px;font-size:9rem;opacity:.12}
+  .hero h1{color:#fff;font-size:2.3rem;font-weight:900;max-width:560px;margin-bottom:10px}
+  .hero p{max-width:520px;opacity:.92;margin-bottom:18px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:.76rem;opacity:.9}
+  .trust span{display:flex;align-items:center;gap:6px}
+  /* emergency banner */
+  .ebar{background:linear-gradient(100deg,var(--emergency),var(--emergency-deep));color:#fff;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;margin-bottom:18px;box-shadow:0 6px 22px rgba(207,47,62,.3)}
+  .ebar .big{font-size:1.9rem}
+  /* timer */
+  .timer-display{font-family:'Fraunces';font-size:3.6rem;font-weight:700;color:var(--plum);text-align:center;line-height:1;letter-spacing:-.02em}
+  .timer-sub{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:4px}
+  .timer-ring{width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(var(--rose) var(--prog,0%),var(--cream-dim) 0);transition:.3s}
+  .timer-ring .inner{width:142px;height:142px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+  .biginput{font-family:'Fraunces';font-size:1.4rem}
+  /* danger sign card */
+  .dsign{display:flex;gap:12px;align-items:flex-start;padding:13px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:9px}
+  .dsign .ic{width:36px;height:36px;border-radius:9px;background:#f7e2e0;display:grid;place-items:center;flex-shrink:0;font-size:1.1rem}
+  /* agents */
+  .agent{background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px;text-align:center;position:relative;transition:.25s}
+  .agent.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,164,78,.28);transform:translateY(-3px)}
+  .agent.done{border-color:var(--safe);background:#f2f9f4}
+  .agent .ring{width:44px;height:44px;border-radius:50%;margin:0 auto 7px;display:grid;place-items:center;font-size:1.25rem;background:var(--cream-dim)}
+  .agent.active .ring{background:var(--gold)}.agent.done .ring{background:#cfe6d4}
+  .agent b{font-size:.8rem;display:block}.agent .role{font-size:.62rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}
+  .console{background:#241a1e;color:#f0d9e0;border-radius:13px;padding:18px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;min-height:230px;max-height:340px;overflow-y:auto;line-height:1.7}
+  .console .t{color:#8a7a80}.console .a{color:var(--gold)}.console .g{color:#7fe0a0}.console .w{color:#f0c674}.console .pause{color:#ff9b8b;font-weight:600}
+  @media(max-width:880px){.side{display:none}.g2,.g3,.g4{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.wrap{padding:16px}.hero h1{font-size:1.7rem}}
+
+  /* ===== LIVE FEATURES: WhatsApp, QR, SOS modal ===== */
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:200;width:60px;height:60px;border-radius:50%;
+    background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);
+    text-decoration:none;font-size:1.7rem;transition:.18s;animation:waPulse 2.6s infinite}
+  .wa-float:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(37,211,102,.6)}
+  @keyframes waPulse{0%,100%{box-shadow:0 8px 24px rgba(37,211,102,.45)}50%{box-shadow:0 8px 24px rgba(37,211,102,.75),0 0 0 8px rgba(37,211,102,.12)}}
+  .wa-float .tip{position:absolute;right:70px;background:var(--ink);color:#fff;font-size:.72rem;padding:6px 10px;
+    border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.18s}
+  .wa-float:hover .tip{opacity:1}
+
+  .qr-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .qr-box canvas,.qr-box svg{display:block;margin:0 auto}
+  .qr-box .cap{font-size:.72rem;color:var(--ink-soft);margin-top:8px;max-width:170px;margin-left:auto;margin-right:auto}
+
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(20,10,14,.55);backdrop-filter:blur(3px);z-index:300;
+    align-items:center;justify-content:center;padding:18px}
+  .modal-bg.on{display:flex}
+  .modal{background:var(--cream);border-radius:20px;max-width:480px;width:100%;max-height:88vh;overflow-y:auto;
+    box-shadow:0 20px 60px rgba(0,0,0,.35);animation:modalIn .25s ease}
+  @keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-head{background:linear-gradient(100deg,var(--emergency),var(--emergency-deep));color:#fff;padding:20px 22px;
+    border-radius:20px 20px 0 0;display:flex;align-items:center;gap:12px}
+  .modal-head .pulse{width:14px;height:14px;border-radius:50%;background:#fff;animation:pdot 1.1s infinite}
+  @keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+  .modal-body{padding:20px 22px}
+  .sos-step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+  .sos-step:last-child{border-bottom:none}
+  .sos-step .chk{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:.7rem;
+    background:var(--cream-dim);color:var(--ink-soft);transition:.2s}
+  .sos-step.done .chk{background:var(--safe);color:#fff}
+  .sos-step.wait .chk{background:var(--gold);color:#fff;animation:pdot 1s infinite}
+  .modal-actions{display:grid;gap:9px;margin-top:16px}
+  .modal-actions .btn{width:100%;text-align:center;font-size:.9rem}
+  .loc-line{font-size:.78rem;color:var(--ink-soft);background:var(--cream-dim);border-radius:10px;padding:9px 12px;margin-top:12px}
+  .modal-close{background:none;border:none;color:#fff;font-size:1.3rem;margin-left:auto;cursor:pointer;opacity:.85;line-height:1}
+  .modal-close:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><div class="glyph">🌸</div><div><b>Maternal Support Network</b><span>Safe Motherhood</span></div></div>
+    <div class="tagline">Integrated Care for Mothers and Families.</div>
+
+    <div class="navhead">When you need help</div>
+    <nav id="nav">
+      <button data-p="home" class="on"><span class="ic">🏠</span> Home</button>
+      <button data-p="emergency"><span class="ic">🚑</span> Emergency & Transport</button>
+      <button data-p="labour"><span class="ic">⏱️</span> Contraction Timer</button>
+    </nav>
+    <div class="navhead">Your pregnancy</div>
+    <nav>
+      <button data-p="monitor"><span class="ic">💗</span> Health & Danger Signs</button>
+      <button data-p="wellbeing"><span class="ic">🧠</span> Mental Wellbeing</button>
+      <button data-p="nutrition"><span class="ic">🥗</span> Nutrition & Diet</button>
+      <button data-p="routine"><span class="ic">📅</span> Daily Routine</button>
+      <button data-p="finance"><span class="ic">💰</span> Financial Support</button>
+      <button data-p="payments"><span class="ic">💳</span> Payments & Access</button>
+      <button data-p="learn"><span class="ic">📚</span> Pregnancy Guide</button>
+    </nav>
+    <div class="navhead">Care team & trust</div>
+    <nav>
+      <button data-p="midwife"><span class="ic">👩🏾‍⚕️</span> Midwife Coordination</button>
+      <button data-p="agents"><span class="ic">🤖</span> Care Engine (Live)</button>
+      <button data-p="impact"><span class="ic">🌱</span> Community Impact</button>
+      <button data-p="ethos"><span class="ic">⚖️</span> Ethics & Data Charter</button>
+    </nav>
+    <button class="sos" onclick="sosNow()">🆘 EMERGENCY<small>Call help & share location</small></button>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="who">
+        <div class="av" id="av">AW</div>
+        <div>
+          <div style="font-weight:600;font-size:.92rem" id="whoName">Amina Wanjiku</div>
+          <div class="muted" style="font-size:.72rem" id="whoRole">Expectant mother · 34 weeks · Narok</div>
+        </div>
+      </div>
+      <div class="seg" id="roleSeg">
+        <button class="on" data-r="mother">Mother</button>
+        <button data-r="chw">Health Worker</button>
+        <button data-r="midwife">Midwife</button>
+        <button data-r="family">Family</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ===== HOME ===== -->
+      <section class="page on" id="p-home">
+        <div class="hero">
+          <div class="eyebrow" style="color:var(--gold)">Maternal health · emergency · financial support</div>
+          <h1>Safer pregnancies, stronger families — in any community.</h1>
+          <p>Maternal Support Network gets you help fast in an emergency, helps you track labour safely, and prepares your family financially for childbirth. By voice, SMS and USSD — so it works even on a basic phone with no internet.</p>
+          <div class="cta">
+            <button class="btn btn-d btn-lg" onclick="go('emergency')">🚑 Get emergency help</button>
+            <button class="btn btn-t btn-lg" onclick="go('labour')">⏱️ Start contraction timer</button>
+          </div>
+          <div class="trust">
+            <span>✓ Works offline (SMS/USSD)</span>
+            <span>✓ Maa · Swahili · English</span>
+            <span>✓ Links to SHA / Linda Mama</span>
+            <span>✓ Human midwife oversight</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;border-color:#25D366;background:linear-gradient(160deg,#fff,#eafaf0)">
+          <div class="qr-box" style="border:none;padding:8px"><div id="qrGeneralWA"></div></div>
+          <div style="flex:1;min-width:220px">
+            <h4 style="margin-bottom:6px">📱 Try it live right now</h4>
+            <p class="muted" style="font-size:.86rem">Scan with your phone camera to open a real WhatsApp chat with Maternal Support Network — this is how a mother with no app and no data bundle still reaches us.</p>
+            <a class="btn btn-t" style="margin-top:10px;display:inline-block;text-decoration:none" id="qrGeneralWALink" href="#" target="_blank" rel="noopener">💬 Or open WhatsApp chat directly</a>
+          </div>
+        </div>
+
+        <div class="grid g4">
+          <div class="card stat"><div class="n">3</div><div class="l">Delays Maternal Support Network cuts</div><div class="d up">decide · reach · receive care</div></div>
+          <div class="card stat"><div class="n">&lt;5 min</div><div class="l">Target SOS-to-dispatch</div><div class="d up">m-mama style transport</div></div>
+          <div class="card stat"><div class="n">11</div><div class="l">Danger signs monitored</div><div class="d up">WHO/MOH list</div></div>
+          <div class="card stat"><div class="n">100%</div><div class="l">Data under Kenyan governance</div><div class="d up">OASIS / DPA 2019</div></div>
+        </div>
+
+        <h3 class="sec-title">What Maternal Support Network does for you</h3>
+        <div class="grid g3">
+          <div class="card tint"><h4 style="margin-bottom:6px">🚑 Emergency response</h4><p class="muted">One touch alerts an ambulance or community transport, your midwife, the nearest health worker, and your family — with your live location.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('emergency')">Open →</button></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">⏱️ Labour monitoring</h4><p class="muted">A real contraction timer that tells you, in plain language, when it's time to leave for the facility — and warns on danger signs.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('labour')">Open →</button></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">💰 Financial preparedness</h4><p class="muted">A simple birth-savings plan, SHA/Linda Mama guidance, and links to SACCOs, chamas and maternal grants so cost never delays care.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('finance')">Open →</button></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">🧠 Mental wellbeing</h4><p class="muted">A gentle mood check-in, peer Mama Circles, tele-counselling and a postpartum recovery track — feeding the same record your midwife uses.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('wellbeing')">Open →</button></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">🥗 Nutrition & routine</h4><p class="muted">Trimester-paced eating guidance using affordable local foods, plus a simple daily rhythm for body, mind and baby.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('nutrition')">Open →</button></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">💳 Pay any way</h4><p class="muted">Mobile money, bank/card and SHA online — or USSD, agent cash points and chama collection offline. One record either way.</p><button class="btn btn-o" style="margin-top:10px" onclick="go('payments')">Open →</button></div>
+        </div>
+        <p class="muted" style="margin-top:18px">⚠️ Maternal Support Network supports — it does not replace — a doctor, nurse or midwife. In any emergency, contact a skilled health provider immediately. Figures shown are illustrative for this prototype.</p>
+      </section>
+
+      <!-- ===== EMERGENCY ===== -->
+      <section class="page" id="p-emergency">
+        <div class="ebar">
+          <div class="big">🚑</div>
+          <div style="flex:1"><b style="font-family:Fraunces;font-size:1.12rem">In an emergency, don't wait.</b>
+          <div style="font-size:.85rem;opacity:.92">Press the big button below or dial the USSD code. Help and your family are alerted at the same time.</div></div>
+        </div>
+        <div class="eyebrow">Emergency & transport coordination</div>
+        <h1 class="ph1">Emergency Help</h1>
+        <p class="lead">Maternal Support Network tackles the deadly "three delays": deciding to seek care, reaching a facility, and receiving care on arrival. One activation reaches everyone who can help — built on the m-mama community-transport model now backed by Kenya's Ministry of Health.</p>
+
+        <div class="grid g2">
+          <div class="card" style="text-align:center;padding:30px">
+            <h4 style="margin-bottom:14px">Activate emergency</h4>
+            <button class="btn btn-d" style="width:160px;height:160px;border-radius:50%;font-family:Fraunces;font-size:1.2rem;line-height:1.2" onclick="sosNow()">🆘<br>SEND<br>HELP</button>
+            <p class="muted" style="margin-top:16px;font-size:.82rem">No internet? Dial <b>*384*MAMA#</b> on any phone to trigger the same alert by USSD.</p>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px">Who gets alerted instantly</h4>
+            <div class="dsign"><div class="ic" style="background:#fbeef0">🚐</div><div><b>Nearest transport</b><div class="muted" style="font-size:.8rem">Ambulance or registered m-mama community driver, with your GPS location</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#fbeef0">👩🏾‍⚕️</div><div><b>Your midwife / CHW</b><div class="muted" style="font-size:.8rem">Gets your history and last contraction data</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#fbeef0">🏥</div><div><b>Receiving facility</b><div class="muted" style="font-size:.8rem">Pre-alerted so they're ready when you arrive</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#fbeef0">👨‍👩‍👧</div><div><b>Family contacts</b><div class="muted" style="font-size:.8rem">Up to 3 people you chose, by SMS</div></div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          <div class="qr-box"><div id="qrEmergencyWA"></div><div class="cap">Scan to alert via WhatsApp</div></div>
+          <div style="flex:1;min-width:220px">
+            <h4 style="margin-bottom:6px">👨‍👩‍👧 Let a family member trigger help for you</h4>
+            <p class="muted" style="font-size:.86rem">Print or share this QR code with a household member. Scanning it opens a pre-filled WhatsApp emergency alert straight to the response line — no app install needed, works the moment they have signal.</p>
+            <button class="btn btn-t" style="margin-top:10px" onclick="return openWA('sos')">💬 Send this alert now</button>
+          </div>
+        </div>
+        <div class="card tint" style="margin-top:16px">
+          <h4 style="margin-bottom:6px">💡 Emergency care is a right — even without insurance</h4>
+          <p class="muted">Under Kenya's Social Health Authority (SHA), emergency, chronic & critical care via the ECCIF is meant to be accessible without upfront premiums. Maternal Support Network shows your nearest facilities and flags this so cost never stops you seeking emergency help. <span style="font-style:italic">Confirm current local procedures with your facility.</span></p>
+        </div>
+      </section>
+
+      <!-- ===== LABOUR TIMER ===== -->
+      <section class="page" id="p-labour">
+        <div class="eyebrow">Contraction & labour monitoring</div>
+        <h1 class="ph1">Contraction Timer</h1>
+        <p class="lead">Tap once when a contraction starts and again when it ends. Maternal Support Network measures how long they last and how far apart they are, and tells you in plain words when it may be time to go.</p>
+        <div class="grid g2">
+          <div class="card" style="text-align:center">
+            <div class="timer-ring" id="ring"><div class="inner"><div><div class="timer-display" id="tDisplay">0:00</div><div class="timer-sub" id="tState">Ready</div></div></div></div>
+            <button class="btn btn-d btn-lg" id="tBtn" style="margin-top:18px;width:80%" onclick="toggleContraction()">▶ Contraction started</button>
+            <button class="btn btn-o" style="margin-top:10px;width:80%" onclick="resetTimer()">Reset session</button>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <h4 style="margin-bottom:10px">This session</h4>
+              <div class="grid g3" style="gap:10px">
+                <div class="stat"><div class="n" id="sCount">0</div><div class="l">Contractions</div></div>
+                <div class="stat"><div class="n" id="sAvgLen">—</div><div class="l">Avg length</div></div>
+                <div class="stat"><div class="n" id="sAvgGap">—</div><div class="l">Avg apart</div></div>
+              </div>
+            </div>
+            <div class="card" id="adviceCard">
+              <h4 style="margin-bottom:8px">Guidance</h4>
+              <div id="advice" class="muted">Start timing when a contraction begins. The "5-1-1" guide many nurses use: contractions about <b>5 minutes apart</b>, each lasting <b>1 minute</b>, continuing for <b>1 hour</b> — that often means it's time to head to the facility. Always follow your own midwife's advice first.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h4 style="margin-bottom:10px">Recent contractions</h4>
+          <table><tr><th>#</th><th>Length</th><th>Time since last</th><th>Started</th></tr><tbody id="contractRows"><tr><td colspan="4" class="muted">No contractions timed yet.</td></tr></tbody></table>
+        </div>
+        <p class="muted" style="margin-top:12px">⚠️ This timer is a guide, not a diagnosis. If you notice any danger sign — bleeding, severe headache, blurred vision, convulsions, reduced baby movement — use Emergency Help now, regardless of the timer.</p>
+      </section>
+
+      <!-- ===== MONITOR / DANGER SIGNS ===== -->
+      <section class="page" id="p-monitor">
+        <div class="eyebrow">Health monitoring · know the warning signs</div>
+        <h1 class="ph1">Health & Danger Signs</h1>
+        <p class="lead">Most maternal emergencies give warning signs first. Learning them — and acting fast — saves lives. If you have any of these, seek skilled care immediately.</p>
+        <div class="card" style="border-color:var(--emergency);background:#fdf3f3;margin-bottom:18px">
+          <h4 style="margin-bottom:10px;color:var(--emergency)">🚨 Go to hospital NOW if you have any of these</h4>
+          <div class="grid g2">
+            <div class="dsign"><div class="ic">🩸</div><div><b>Vaginal bleeding</b><div class="muted" style="font-size:.8rem">any amount during pregnancy</div></div></div>
+            <div class="dsign"><div class="ic">🤕</div><div><b>Severe headache or blurred vision</b><div class="muted" style="font-size:.8rem">possible pre-eclampsia</div></div></div>
+            <div class="dsign"><div class="ic">⚡</div><div><b>Convulsions / fits</b><div class="muted" style="font-size:.8rem">medical emergency</div></div></div>
+            <div class="dsign"><div class="ic">💧</div><div><b>Water breaks early or fluid leaking</b></div></div>
+            <div class="dsign"><div class="ic">👣</div><div><b>Baby moving much less or not at all</b></div></div>
+            <div class="dsign"><div class="ic">🌡️</div><div><b>High fever</b><div class="muted" style="font-size:.8rem">with chills or weakness</div></div></div>
+            <div class="dsign"><div class="ic">🫄</div><div><b>Severe abdominal pain</b></div></div>
+            <div class="dsign"><div class="ic">🦵</div><div><b>Sudden swelling of face, hands or legs</b></div></div>
+          </div>
+          <button class="btn btn-d" style="margin-top:14px" onclick="sosNow()">🆘 I have a danger sign — get help</button>
+        </div>
+        <div class="grid g2">
+          <div class="card"><h4 style="margin-bottom:8px">Track your pregnancy</h4>
+            <div style="font-size:.84rem;margin-bottom:8px">Week 34 of ~40 <div class="kbar"><i style="width:85%"></i></div></div>
+            <p class="muted" style="font-size:.84rem">Next antenatal visit: <b>in 5 days</b>. Maternal Support Network reminds you by SMS and voice in your language, and nudges your CHW if you miss it.</p>
+          </div>
+          <div class="card"><h4 style="margin-bottom:8px">Your risk flags</h4>
+            <p class="muted" style="font-size:.84rem">Set with your midwife — used only to prioritise care, never to deny it.</p>
+            <span class="chip">🩺 First pregnancy</span><span class="chip">📍 &gt;20 km from facility</span><span class="chip badge-warn" style="background:#f8edd8">⚠ Mild anaemia — monitored</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MENTAL WELLBEING ===== -->
+      <section class="page" id="p-wellbeing">
+        <div class="eyebrow">Mental wellbeing · support & recovery</div>
+        <h1 class="ph1">Mental Wellbeing</h1>
+        <p class="lead">Around <b>3 in 10</b> pregnant and postpartum women in Kenya experience depression or anxiety — yet most maternal-health tools only track the body. Maternal Support Network treats the mind as part of the same continuity record, so emotional struggles are noticed as early as physical danger signs.</p>
+
+        <div class="card tint" style="margin-bottom:18px">
+          <h4 style="margin-bottom:6px">Why this matters</h4>
+          <p class="muted" style="font-size:.86rem">Untreated perinatal depression and anxiety affect a mother's ability to attend antenatal visits, bond with her baby, and recognise physical danger signs — yet CHWs and midwives are rarely trained or resourced to screen for it. Closing that gap is one of the clearest ways Maternal Support Network goes beyond transport and dispatch.</p>
+        </div>
+
+        <h3 class="sec-title">How are you feeling lately?</h3>
+        <p class="lead" style="margin-bottom:14px">This is a gentle check-in, not a diagnosis. Tap what feels closest — it helps your CHW or midwife know when to reach out.</p>
+        <div class="grid g3" id="moodGrid">
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('good')">🙂<br><b>Mostly okay</b><div class="muted" style="font-size:.78rem">Some ups and downs, but coping</div></button>
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('worried')">😟<br><b>Anxious or worried a lot</b><div class="muted" style="font-size:.78rem">Racing thoughts, trouble relaxing</div></button>
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('low')">😔<br><b>Low, sad or tearful</b><div class="muted" style="font-size:.78rem">Most days, for two weeks or more</div></button>
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('tired')">😴<br><b>Exhausted / not sleeping</b><div class="muted" style="font-size:.78rem">Even when baby or body allows rest</div></button>
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('disconnected')">💭<br><b>Distant from the pregnancy</b><div class="muted" style="font-size:.78rem">Hard to feel connected to baby</div></button>
+          <button class="card" style="text-align:left;cursor:pointer;border:1px solid var(--line)" onclick="moodCheck('crisis')">🚨<br><b>Thoughts of harming myself</b><div class="muted" style="font-size:.78rem">Or feeling unsafe right now</div></button>
+        </div>
+        <div class="card" id="moodOut" style="display:none;margin-top:14px"></div>
+
+        <h3 class="sec-title" style="margin-top:26px">Support & recovery</h3>
+        <div class="grid g2">
+          <div class="card"><h4 style="margin-bottom:6px">👥 Mama circles (peer support)</h4><p class="muted">Weekly voice-call groups with other mothers in your area, facilitated by a trained CHW — in your language, no data needed.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🎧 Tele-counselling</h4><p class="muted">Book a confidential call with a counsellor via app, SMS booking, or *384*MAMA# on a basic phone.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">👩🏾‍⚕️ CHW-linked follow-up</h4><p class="muted">A flagged check-in becomes a task in your midwife/CHW view (see Midwife Coordination) — the same way a danger sign would.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🤱 Postpartum recovery track</h4><p class="muted">Structured check-ins at 1, 6 and 12 weeks after birth — the highest-risk window for postnatal depression — with sleep, bonding and body-recovery guidance.</p></div>
+        </div>
+
+        <div class="card" style="border-color:var(--emergency);background:#fdf3f3;margin-top:18px">
+          <h4 style="margin-bottom:8px;color:var(--emergency)">🚨 If you or someone you know is in crisis</h4>
+          <p class="muted" style="font-size:.86rem">Thoughts of self-harm, harming the baby, or feeling unsafe are medical emergencies — not a sign of weakness or failure. Use the <b>🆘 Emergency</b> button, call Kenya's emergency line (999 / 112), or reach out to a trusted person right now. You are not alone, and reaching out is the safest next step.</p>
+          <button class="btn btn-d" style="margin-top:10px" onclick="sosNow()">🆘 Get help now</button>
+        </div>
+        <p class="muted" style="margin-top:12px">⚠️ This is a peer-support and screening-prompt tool, not a diagnosis. All mental-health concerns are confirmed and managed by a qualified provider or counsellor. Helpline numbers shown are illustrative and must be verified against current local services before launch.</p>
+      </section>
+
+      <!-- ===== NUTRITION & DIET ===== -->
+      <section class="page" id="p-nutrition">
+        <div class="eyebrow">Nutrition · eating well on any budget</div>
+        <h1 class="ph1">Nutrition & Diet</h1>
+        <p class="lead">Practical, affordable food guidance built around what's actually available in local markets — not imported "superfoods." Paced to your trimester and reviewed against Ministry of Health nutrition guidance.</p>
+
+        <h3 class="sec-title">By trimester</h3>
+        <div class="grid g3">
+          <div class="card tint"><h4 style="margin-bottom:6px">1st trimester</h4><p class="muted">Small, frequent meals if nauseous. Folate-rich greens (managu, spinach, terere) support early development. Ginger tea can ease nausea — check with your midwife if it's severe.</p></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">2nd trimester</h4><p class="muted">Iron needs rise sharply. Pair iron-rich foods (sukuma wiki, beans, liver) with fruit high in vitamin C (orange, mango) to help absorption. Add a calcium source daily.</p></div>
+          <div class="card tint"><h4 style="margin-bottom:6px">3rd trimester</h4><p class="muted">Smaller, more frequent meals as baby takes up space. Protein and energy needs peak — eggs, omena, beans, ugali/sweet potato. Stay well hydrated.</p></div>
+        </div>
+
+        <h3 class="sec-title">Everyday local foods that help</h3>
+        <div class="grid g4">
+          <div class="card"><b>🥬 Iron</b><p class="muted" style="font-size:.82rem">Sukuma wiki, managu, liver, beans, lentils</p></div>
+          <div class="card"><b>🍊 Vitamin C</b><p class="muted" style="font-size:.82rem">Orange, mango, tomato — eaten with iron foods</p></div>
+          <div class="card"><b>🐟 Protein</b><p class="muted" style="font-size:.82rem">Omena, tilapia, eggs, beans, groundnuts</p></div>
+          <div class="card"><b>🥛 Calcium</b><p class="muted" style="font-size:.82rem">Milk/maziwa lala, omena (eaten whole), kale</p></div>
+        </div>
+
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card"><h4 style="margin-bottom:8px">Build your plate</h4><p class="muted" style="font-size:.86rem">Aim for roughly: half plate vegetables/fruit, a quarter protein (beans, fish, eggs, meat), a quarter starch (ugali, rice, sweet potato). Add a spoon of oil or groundnuts for extra energy if you're underweight or very active.</p></div>
+          <div class="card"><h4 style="margin-bottom:8px">Limit or avoid</h4><p class="muted" style="font-size:.86rem">Alcohol, raw or undercooked meat and eggs, unpasteurised milk, and very high caffeine intake. Reduce very salty or sugary snacks. Always take iron/folate supplements as your provider prescribes — never self-prescribe.</p></div>
+        </div>
+        <p class="muted" style="margin-top:14px">⚠️ General nutrition guidance only — not a substitute for a dietitian or your antenatal provider, especially if you have anaemia, diabetes, or another condition needing a specific diet.</p>
+      </section>
+
+      <!-- ===== DAILY ROUTINE ===== -->
+      <section class="page" id="p-routine">
+        <div class="eyebrow">Daily rhythm · small consistent habits</div>
+        <h1 class="ph1">Daily Maternal Routine</h1>
+        <p class="lead">A simple daily rhythm — adaptable to your work and home life — that keeps body, mind and baby on track without adding pressure.</p>
+
+        <div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px;border-color:var(--teal);background:linear-gradient(160deg,#fff,#eaf5f4)">
+          <div style="font-size:2.1rem">🩺</div>
+          <div style="flex:1;min-width:220px">
+            <h4 style="margin-bottom:4px">When should I visit? See my full schedule</h4>
+            <p class="muted" style="font-size:.86rem">Your next 8 antenatal visits, calculated from today's date — with a live countdown, calendar download and WhatsApp reminders.</p>
+          </div>
+          <button class="btn btn-t btn-lg" onclick="openVisitModal()">📅 My visit schedule & reminders</button>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="margin-bottom:10px">🌅 Morning</h4>
+            <div class="dsign"><div class="ic">💧</div><div><b>Rehydrate</b><div class="muted" style="font-size:.8rem">A glass of water before anything else</div></div></div>
+            <div class="dsign"><div class="ic">💊</div><div><b>Supplements</b><div class="muted" style="font-size:.8rem">Iron/folate as prescribed, with food if it upsets your stomach</div></div></div>
+            <div class="dsign"><div class="ic">🧘🏾‍♀️</div><div><b>Gentle movement</b><div class="muted" style="font-size:.8rem">A short walk or stretch if you feel well</div></div></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px">☀️ Midday</h4>
+            <div class="dsign"><div class="ic">🍽️</div><div><b>Balanced meal</b><div class="muted" style="font-size:.8rem">Use the "build your plate" guide</div></div></div>
+            <div class="dsign"><div class="ic">🛌</div><div><b>Rest if tired</b><div class="muted" style="font-size:.8rem">A short lie-down, ideally on your left side after 20 weeks</div></div></div>
+            <div class="dsign"><div class="ic">👣</div><div><b>Kick check (from ~28 wks)</b><div class="muted" style="font-size:.8rem">Notice baby's usual movement pattern</div></div></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px">🌇 Afternoon</h4>
+            <div class="dsign"><div class="ic">🚶🏾‍♀️</div><div><b>Light activity</b><div class="muted" style="font-size:.8rem">Walking, household tasks at a comfortable pace</div></div></div>
+            <div class="dsign"><div class="ic">📅</div><div><b>Check reminders</b><div class="muted" style="font-size:.8rem">Antenatal visits, savings deposit, wellbeing check-in</div></div></div>
+          </div>
+          <div class="card">
+            <h4 style="margin-bottom:10px">🌙 Evening</h4>
+            <div class="dsign"><div class="ic">🍲</div><div><b>Light, early dinner</b><div class="muted" style="font-size:.8rem">Avoid very heavy meals close to bedtime</div></div></div>
+            <div class="dsign"><div class="ic">🧠</div><div><b>Wind down</b><div class="muted" style="font-size:.8rem">A few minutes of calm — breathing, prayer, talking with family</div></div></div>
+            <div class="dsign"><div class="ic">😴</div><div><b>Sleep</b><div class="muted" style="font-size:.8rem">Left-side sleeping is often most comfortable later in pregnancy</div></div></div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">This week's rhythm</h3>
+        <div class="grid g4">
+          <button class="card tint" style="text-align:center;cursor:pointer;border:1px solid var(--line)" onclick="openVisitModal()"><b>🩺 ANC visit</b><div class="muted" style="font-size:.78rem" id="routineNextVisit">See next date →</div></button>
+          <div class="card tint" style="text-align:center"><b>🧠 Wellbeing check-in</b><div class="muted" style="font-size:.78rem">Once a week</div></div>
+          <div class="card tint" style="text-align:center"><b>👛 Savings deposit</b><div class="muted" style="font-size:.78rem">Per your birth-fund plan</div></div>
+          <div class="card tint" style="text-align:center"><b>⏱️ Danger-sign review</b><div class="muted" style="font-size:.78rem">Know them by heart</div></div>
+        </div>
+        <p class="muted" style="margin-top:14px">⚠️ A general template, not medical instructions — adjust with your midwife if you have a high-risk pregnancy, and stop any activity and seek care if you notice a danger sign.</p>
+      </section>
+
+      <!-- ===== FINANCE ===== -->
+      <section class="page" id="p-finance">
+        <div class="eyebrow">Financial preparedness · cost should never delay care</div>
+        <h1 class="ph1">Financial Support</h1>
+        <p class="lead">Lack of money for transport, supplies or an emergency is a leading reason care comes too late. Maternal Support Network helps you plan ahead and connects you to programmes you may not know you qualify for.</p>
+        <div class="grid g2">
+          <div class="card">
+            <h4 style="margin-bottom:10px">Birth-savings planner</h4>
+            <label class="muted" style="font-size:.78rem">Weeks until your due date</label>
+            <input id="finWeeks" type="number" value="6" class="biginput" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 12px">
+            <label class="muted" style="font-size:.78rem">Target birth fund (KES) — transport, supplies, buffer</label>
+            <input id="finTarget" type="number" value="9000" class="biginput" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 12px">
+            <button class="btn btn-t" style="width:100%" onclick="planSavings()">Make my plan →</button>
+            <div id="planOut" style="display:none;margin-top:14px"></div>
+          </div>
+          <div class="card tint">
+            <h4 style="margin-bottom:10px">Programmes you can use</h4>
+            <div class="dsign"><div class="ic" style="background:#e3f0e8">🏛️</div><div><b>SHA / SHIF (formerly Linda Mama)</b><div class="muted" style="font-size:.8rem">Government maternal cover — antenatal, delivery, postnatal. We help you register.</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#e3f0e8">🚑</div><div><b>Emergency fund (ECCIF)</b><div class="muted" style="font-size:.8rem">Emergency care meant to be accessible without upfront premiums.</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#e3f0e8">👛</div><div><b>SACCO & chama savings</b><div class="muted" style="font-size:.8rem">Join or link a group birth-savings plan.</div></div></div>
+            <div class="dsign"><div class="ic" style="background:#e3f0e8">🎁</div><div><b>Maternal health grants</b><div class="muted" style="font-size:.8rem">We check eligibility and guide the application.</div></div></div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:14px">⚠️ Maternal Support Network gives general guidance, not regulated financial or insurance advice. Confirm current SHA/SHIF benefits and tariffs with an official source before relying on them.</p>
+      </section>
+
+      <!-- ===== PAYMENTS & ACCESS ===== -->
+      <section class="page" id="p-payments">
+        <div class="eyebrow">Payments · works with or without smartphone, data or bank access</div>
+        <h1 class="ph1">Payments & Access</h1>
+        <p class="lead">Every mother pays differently — some by phone banking app, some by cash to a local agent. Maternal Support Network supports both, on the same account, so remote access is never blocked by which payment method a mother can use.</p>
+
+        <div class="seg" id="paySeg" style="margin-bottom:16px">
+          <button class="on" data-pay="online">Online</button>
+          <button data-pay="offline">Offline / no data</button>
+        </div>
+
+        <div id="payOnline">
+          <div class="grid g3">
+            <div class="card"><h4 style="margin-bottom:6px">📱 Mobile money</h4><p class="muted">M-Pesa, Airtel Money and other mobile wallets, linked in-app for savings deposits and SHA/SHIF contributions.</p></div>
+            <div class="card"><h4 style="margin-bottom:6px">🏦 Bank / card</h4><p class="muted">Bank transfer or card payment for SACCO, chama or facility deposits, where a mother has an account.</p></div>
+            <div class="card"><h4 style="margin-bottom:6px">🏛️ SHA online portal</h4><p class="muted">Direct link to the official SHA/Afya Yangu portal to register, check status, and pay contributions online.</p></div>
+          </div>
+        </div>
+        <div id="payOffline" style="display:none">
+          <div class="grid g3">
+            <div class="card"><h4 style="margin-bottom:6px">☎️ USSD paybill</h4><p class="muted">Dial a short code on any basic phone — no internet, no smartphone, no data bundle needed — to deposit savings or pay a SHA contribution via Paybill.</p></div>
+            <div class="card"><h4 style="margin-bottom:6px">💵 Agent / CHW cash points</h4><p class="muted">Pay cash to a registered community agent or CHW, who issues an SMS receipt and posts it to your record — for mothers without any mobile money account.</p></div>
+            <div class="card"><h4 style="margin-bottom:6px">👛 SACCO / chama collection</h4><p class="muted">Group birth-savings contributions collected the way your chama already meets, then reconciled into your individual birth fund.</p></div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Why this matters</h3>
+        <div class="grid g2">
+          <div class="card tint"><b>One record, any payment path:</b> whether a deposit comes by app, USSD, or cash to an agent, it lands in the same birth-savings and SHA record used by the Financial Support and Emergency pages — nothing is lost switching methods mid-pregnancy.</div>
+          <div class="card tint"><b>Remote-first by design:</b> since emergency alerts, contraction timing and payments all work over USSD/SMS, a mother in an area with no data coverage still has full access — not a stripped-down version of the app.</div>
+        </div>
+        <p class="muted" style="margin-top:14px">⚠️ Payment channels, paybill numbers and fees shown are illustrative for this prototype. Official SHA/SHIF paybill details change and must be confirmed at <a href="https://www.sha.go.ke/" target="_blank" rel="noopener">sha.go.ke</a> before launch.</p>
+      </section>
+
+      <!-- ===== LEARN ===== -->
+      <section class="page" id="p-learn">
+        <div class="eyebrow">Pregnancy guide · clear, trusted, in your language</div>
+        <h1 class="ph1">Pregnancy Guide</h1>
+        <p class="lead">Short, practical lessons delivered by voice and SMS, paced to your weeks of pregnancy — co-developed with midwives and reviewed against Ministry of Health guidance.</p>
+        <div class="grid g3">
+          <div class="card"><h4 style="margin-bottom:6px">🍲 Eating well</h4><p class="muted">Iron-rich and varied meals, why anaemia matters, and affordable local foods that help you and your baby.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🩺 Antenatal visits</h4><p class="muted">Why at least 8 contacts matter, what happens at each, and how Maternal Support Network reminds you.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">💊 Medication & supplements</h4><p class="muted">Iron, folate and how to take them safely. Never start new medicine without a provider.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🎒 Birth-preparedness plan</h4><p class="muted">Your facility, transport, savings, and who travels with you — decided early, calmly.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🤱 After birth</h4><p class="muted">Postnatal danger signs, breastfeeding, newborn care, and postnatal check-ups.</p></div>
+          <div class="card"><h4 style="margin-bottom:6px">🧠 Your wellbeing</h4><p class="muted">Rest, support, and recognising when you need extra help — including emotional support.</p></div>
+        </div>
+      </section>
+
+      <!-- ===== MIDWIFE ===== -->
+      <section class="page" id="p-midwife">
+        <div class="eyebrow">Care-team view · midwife & health-worker coordination</div>
+        <h1 class="ph1">Midwife Coordination</h1>
+        <p class="lead">The view your midwife or community health worker sees — patient records, high-risk tracking, reminders and emergency prioritisation. Shown here so the whole care team works from one trusted picture.</p>
+        <div class="grid g4" style="margin-bottom:18px">
+          <div class="card stat"><div class="n">38</div><div class="l">Mothers in care</div><div class="d up">this CHW</div></div>
+          <div class="card stat"><div class="n">6</div><div class="l">High-risk tracked</div><div class="d dn">priority follow-up</div></div>
+          <div class="card stat"><div class="n">4</div><div class="l">Visits due this week</div><div class="d up">reminders sent</div></div>
+          <div class="card stat"><div class="n">1</div><div class="l">Active emergency</div><div class="d dn">in transit</div></div>
+        </div>
+        <div class="card">
+          <table>
+            <tr><th>Mother</th><th>Weeks</th><th>Risk</th><th>Next visit</th><th>Status</th></tr>
+            <tbody id="patRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== AGENTS ===== -->
+      <section class="page" id="p-agents">
+        <div class="eyebrow">Live prototype · how an emergency is coordinated</div>
+        <h1 class="ph1">Care Engine — Live Demo</h1>
+        <p class="lead">An emergency flows through five coordinated agents: Listener takes the alert (voice/SMS/USSD) → Triage reads danger signs and urgency → Coordinator dispatches transport and care → Companion guides the mother and family → Recorder logs it for the midwife. Each agent is bounded by RANK, hands off via HUNT, watched by GUARD — with PRIDE-Loop human pauses on anything clinical.</p>
+        <div class="flow" id="flow">
+          <div class="agent" data-k="listener"><div class="ring">📞</div><b>Listener</b><div class="role">Intake</div></div>
+          <div class="agent" data-k="triage"><div class="ring">🩺</div><b>Triage</b><div class="role">Urgency</div></div>
+          <div class="agent" data-k="coord"><div class="ring">🚑</div><b>Coordinator</b><div class="role">Dispatch</div></div>
+          <div class="agent" data-k="companion"><div class="ring">💗</div><b>Companion</b><div class="role">Guide mother</div></div>
+          <div class="agent" data-k="recorder"><div class="ring">📚</div><b>Recorder</b><div class="role">Log / midwife</div></div>
+        </div>
+        <div class="grid g2" style="align-items:start">
+          <div>
+            <button class="btn btn-d" id="runBtn" onclick="runSim()">▶ Simulate an emergency</button>
+            <button class="btn btn-o" onclick="resetSim()">Reset</button>
+            <div class="card" style="margin-top:14px">
+              <h4 style="margin-bottom:8px;font-size:.95rem">RANK — bounded autonomy</h4>
+              <p class="muted" style="font-size:.8rem">Role · Authority · Notification · Kill Switch. The Companion can send reassurance and instructions on its own, but dispatching transport or giving any clinical advice requires a human midwife to confirm — and a USSD kill code pauses automation.</p>
+            </div>
+            <div class="card" style="margin-top:12px">
+              <h4 style="margin-bottom:8px;font-size:.95rem">PRIDE Loop — human in the loop</h4>
+              <p class="muted" style="font-size:.8rem">Pause · Review · Interpretability · Disagreement rights · Elders council. No diagnosis is ever automated; a midwife confirms every clinical decision, and the mother can always reach a human.</p>
+            </div>
+          </div>
+          <div><div class="console" id="console"><span class="t">// Maternal Support Network care engine ready. Press Run.</span></div></div>
+        </div>
+      </section>
+
+      <!-- ===== IMPACT ===== -->
+      <section class="page" id="p-impact">
+        <div class="eyebrow">Outcomes · reach · alignment</div>
+        <h1 class="ph1">Community Impact</h1>
+        <p class="lead">What the network has reached so far, illustrative figures for this prototype.</p>
+        <div class="grid g4">
+          <div class="card stat"><div class="n">18,542</div><div class="l">👩 Mothers Registered</div></div>
+          <div class="card stat"><div class="n">86</div><div class="l">🏥 Clinics Connected</div></div>
+          <div class="card stat"><div class="n">1,247</div><div class="l">🚑 Emergencies Resolved</div></div>
+          <div class="card stat"><div class="n">6,981</div><div class="l">👶 Safe Deliveries</div></div>
+          <div class="card stat"><div class="n">KES 12.4M</div><div class="l">💰 Families Supported</div></div>
+        </div>
+
+        <h3 class="sec-title">Innovation</h3>
+        <div class="grid g4">
+          <div class="card tint"><span class="pill badge-good">✓</span> Offline First</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> SMS + USSD Enabled</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Voice Support</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Multilingual</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> SHA Integration</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Real-time Emergency Response</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Community Health Worker Network</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Secure Health Records</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Cross-Journey Continuity Record</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Facility Care-Quality Feedback Loop</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Mental Health Screening & Peer Support</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Nutrition & Daily Routine Guidance</div>
+          <div class="card tint"><span class="pill badge-good">✓</span> Online + Offline Payment Access</div>
+        </div>
+
+        <h3 class="sec-title">Sustainable Development Goals</h3>
+        <div class="grid g3" style="grid-template-columns:repeat(5,1fr)">
+          <div class="card" style="text-align:center"><div style="font-size:1.6rem;margin-bottom:6px">🩺</div><b>SDG 3</b><div class="muted" style="font-size:.78rem">Good Health</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:1.6rem;margin-bottom:6px">⚖️</div><b>SDG 5</b><div class="muted" style="font-size:.78rem">Gender Equality</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:1.6rem;margin-bottom:6px">💡</div><b>SDG 9</b><div class="muted" style="font-size:.78rem">Innovation</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:1.6rem;margin-bottom:6px">🤝</div><b>SDG 10</b><div class="muted" style="font-size:.78rem">Reduced Inequalities</div></div>
+          <div class="card" style="text-align:center"><div style="font-size:1.6rem;margin-bottom:6px">🌍</div><b>SDG 17</b><div class="muted" style="font-size:.78rem">Partnerships</div></div>
+        </div>
+
+        <h3 class="sec-title">Trusted By</h3>
+        <div class="grid g3">
+          <a class="card" href="https://www.health.go.ke/" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="pill badge-good">✓</span> Ministry of Health Standards</a>
+          <a class="card" href="https://www.who.int/" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="pill badge-good">✓</span> WHO Guidelines</a>
+          <a class="card" href="https://sha.go.ke/" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="pill badge-good">✓</span> SHA Ready</a>
+          <a class="card" href="https://www.odpc.go.ke/" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="pill badge-good">✓</span> Data Privacy Compliant</a>
+          <a class="card" href="https://nckenya.com/" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit"><span class="pill badge-good">✓</span> Community Midwife Network</a>
+        </div>
+        <p class="muted" style="margin-top:18px">⚠️ Figures shown are illustrative for this prototype and must be verified against official sources before launch.</p>
+
+        <h3 class="sec-title">How We Compare</h3>
+        <p class="lead">Existing maternal-health platforms each solve one piece of the "three delays" that drive maternal deaths — deciding to seek care, reaching care, and getting quality care on arrival. None does all three, and none carries a single record across the whole journey.</p>
+        <table>
+          <tr><th>Platform</th><th>What it owns</th><th>Where it stops</th></tr>
+          <tr><td><b>PROMPTS</b> (Jacaranda Health, Kenya)</td><td>SMS nudges + AI helpdesk on when to seek care; facility-quality feedback</td><td>No transport, no financial layer, needs live network every time</td></tr>
+          <tr><td><b>m-mama</b> (Vodafone/Pathfinder, TZ/Lesotho/KE)</td><td>24/7 dispatch to the nearest ambulance, taxi, or boat</td><td>Solves "getting there" only — no education, no record continuity, no insurance link</td></tr>
+          <tr><td><b>Safe Delivery App</b> (Maternity Foundation)</td><td>Offline BEmONC guidance videos for birth attendants</td><td>Provider-only — mothers and families have no visibility, no link to transport or insurance</td></tr>
+          <tr><td><b>Philips MOM</b></td><td>CHW-led antenatal risk stratification at the point of visit</td><td>No continuity between visits, no emergency dispatch, no mother-facing layer</td></tr>
+          <tr><td><b>Maternal Support Network</b></td><td colspan="2"><span class="pill badge-good">One continuity record</span> that carries a mother from her first ANC nudge, through emergency dispatch, through SHA-linked financing, to postpartum follow-up — offline-first, in her language.</td></tr>
+        </table>
+
+        <h4 style="margin:20px 0 8px">The gap none of them close</h4>
+        <p class="lead" style="margin-bottom:14px">Kenyan research puts perinatal depression at roughly <b>3 in 10</b> pregnant or postpartum women — yet not one platform above screens for it, supports recovery, or links it to the same record used for emergency and financial care. Daily routine, nutrition guidance and flexible payment access are similarly split across separate tools, or missing entirely.</p>
+        <div class="grid g2">
+          <div class="card tint"><b>Our unique edge:</b> a single mother profile links every delay — pregnancy monitoring, emergency dispatch, midwife coordination, and SHA/financial planning — so nothing is lost in the handoff between systems that don't talk to each other today.</div>
+          <div class="card tint"><b>Care-quality feedback loop:</b> like PROMPTS, mothers can rate the care they received at a facility, but that feedback also updates the same record used for dispatch and financial claims, closing a loop none of the platforms above share with each other.</div>
+          <div class="card tint"><b>Mental health, built in — not bolted on:</b> a mood check-in, peer "mama circle" support, tele-counselling and a postpartum recovery track feed the same CHW/midwife dashboard as physical danger signs, so emotional risk is followed up as reliably as bleeding or fever.</div>
+          <div class="card tint"><b>Whole-day guidance, not just the emergency:</b> trimester-paced nutrition using affordable local foods, and a simple daily routine template, sit alongside the emergency and finance tools — so the app is useful on an ordinary day, not only a crisis day.</div>
+          <div class="card tint"><b>Pay any way, reach anyone:</b> mobile money, bank/card and the SHA portal online; USSD paybill, agent cash points and chama collection offline — all reconciled into one birth-savings and SHA record, so a mother's payment method never limits her access to care.</div>
+        </div>
+      </section>
+
+      <!-- ===== ETHOS ===== -->
+      <section class="page" id="p-ethos">
+        <div class="eyebrow">Ethics & data charter · responsible by design</div>
+        <h1 class="ph1">Ethics & Data Charter</h1>
+        <p class="lead">A maternal-health system holds the most sensitive data a person has, in the most vulnerable moments. These frameworks — from the Safari curriculum — keep it safe, fair, sovereign and always under human medical oversight.</p>
+        <div class="doc">
+          <div class="framework"><b>ETHOS</b> — Empathy · Transparency · Human Impact · Ownership · Sovereignty. Who could be harmed by a missed or wrong alert; can a midwife trace why guidance was given; what a delay means for mother and baby; who is clinically accountable; whose data and dignity we protect.</div>
+          <div class="framework"><b>TRACK</b> — Training data · Representation · Amplification · Counterfactuals · Kill Switch. Guards against advice that works for urban mothers but fails pastoralist ones; counterfactual checks across language and location; a kill-switch on any automated triage that drifts.</div>
+          <div class="framework"><b>OASIS</b> — Opt-in · Anonymization · Sovereignty · Intentional retention · Security. Consent in local language; health data stored in-country under the Kenya Data Protection Act 2019; encrypted; minimal retention; never sold. <span class="pill badge-ink">DPA 2019 · health-data sensitive</span></div>
+          <div class="framework"><b>PRIDE Loop</b> — Pause · Review · Interpretability · Disagreement rights · Elders council. Mandatory human (midwife/clinician) confirmation before any clinical action; explanations a CHW in a remote area can act on; a USSD route to a human; governance shared with midwives, mothers and community elders.</div>
+          <div class="framework"><b>HORIZON Scan</b> — Historical harm · Opportunity cost · Ripple effects · Intergenerational · Zero-sum · Open futures · Non-human stakeholders. Does the tool build trust in skilled care or quietly replace it? Does it widen or narrow equity across generations of mothers?</div>
+          <div class="framework"><b>RANK · TRAIL · HUNT · GUARD · CYCLE</b> — the agent layer: bounded autonomy, consent-respecting memory, coordinated handoffs, safety rails, and improvement only with a human clinical brake.</div>
+          <h3>Trust & safety checklist</h3>
+          <table>
+            <tr><th>Control</th><th>Framework</th><th>Status</th></tr>
+            <tr><td>No automated diagnosis — midwife confirms all clinical steps</td><td>PRIDE · RANK</td><td><span class="pill badge-good">Core rule</span></td></tr>
+            <tr><td>Local-language consent, voice & SMS/USSD access</td><td>ETHOS · OASIS</td><td><span class="pill badge-good">Ready</span></td></tr>
+            <tr><td>Health data in-country, encrypted, minimal retention</td><td>OASIS</td><td><span class="pill badge-good">Ready</span></td></tr>
+            <tr><td>Fail-safe: when unsure, escalate to a human</td><td>GUARD</td><td><span class="pill badge-good">Core rule</span></td></tr>
+            <tr><td>Equity audit across language & distance</td><td>TRACK</td><td><span class="pill badge-warn">Pilot</span></td></tr>
+          </table>
+          <div class="ack">Maternal Support Network is a coordination and preparedness tool, not a medical device, and does not diagnose. All clinical decisions rest with qualified providers. Programme names, tariffs and emergency numbers shown are illustrative and must be verified against official Kenyan sources before launch.</div>
+        </div>
+      </section>
+
+    </div>
+    <div class="foot">Maternal Support Network · Maternal health emergency & financial support · Prototype — supports but never replaces a skilled health provider.</div>
+  </div>
+</div>
+
+<!-- ===== Floating WhatsApp chat ===== -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" onclick="return openWA('general')">
+  <span class="tip">Chat with us on WhatsApp</span>💬
+</a>
+
+<!-- ===== Live SOS modal ===== -->
+<div class="modal-bg" id="sosModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="pulse"></div>
+      <div><b style="font-family:Fraunces;font-size:1.05rem">Emergency Activated</b>
+      <div style="font-size:.76rem;opacity:.92">Dispatching help now…</div></div>
+      <button class="modal-close" onclick="closeSOS()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="sosSteps">
+        <div class="sos-step wait" data-s="loc"><div class="chk">●</div><div>Getting your live location…</div></div>
+        <div class="sos-step" data-s="transport"><div class="chk">●</div><div>Dispatching nearest transport (ambulance / m-mama driver)</div></div>
+        <div class="sos-step" data-s="midwife"><div class="chk">●</div><div>Notifying your midwife / community health worker</div></div>
+        <div class="sos-step" data-s="facility"><div class="chk">●</div><div>Pre-alerting receiving facility</div></div>
+        <div class="sos-step" data-s="family"><div class="chk">●</div><div>Messaging your 3 family contacts</div></div>
+      </div>
+      <div class="loc-line" id="sosLoc">📍 Locating you…</div>
+      <div class="modal-actions">
+        <button class="btn btn-t" onclick="return openWA('sos')">💬 Alert family via WhatsApp now</button>
+        <a class="btn btn-d" id="sosCallBtn" href="tel:999">📞 Call emergency line (999 / 112)</a>
+        <button class="btn btn-o" onclick="closeSOS()">Close</button>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:.74rem">Prototype demo — WhatsApp and call links are fully live and will open your real apps. Location shown uses your device's GPS if you allow it. Always contact a skilled health provider in a genuine emergency.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Live ANC visit schedule modal ===== -->
+<div class="modal-bg" id="visitModal">
+  <div class="modal">
+    <div class="modal-head" style="background:linear-gradient(100deg,var(--teal),var(--teal-deep))">
+      <div style="font-size:1.6rem">🩺</div>
+      <div><b style="font-family:Fraunces;font-size:1.05rem">My Antenatal Visit Schedule</b>
+      <div style="font-size:.76rem;opacity:.92" id="visitSub">Calculating…</div></div>
+      <button class="modal-close" onclick="closeVisitModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="loc-line" id="visitNext" style="margin-top:0"></div>
+      <div id="visitList" style="margin-top:14px"></div>
+      <div class="modal-actions">
+        <button class="btn btn-t" onclick="downloadICS()">📥 Add all 8 visits to my calendar</button>
+        <button class="btn btn-o" onclick="return openWA('visits')">💬 WhatsApp me these dates</button>
+        <button class="btn btn-o" id="testReminderBtn" onclick="testReminder()">🔔 Test a live reminder (fires in 8s)</button>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:.74rem">Follows the Kenya MOH / WHO 8-contact ANC model. Your midwife may adjust timing for your individual risk profile. Calendar download, WhatsApp message and browser reminder are all fully live.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* nav */
+function go(p){
+  document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));
+  const btn=document.querySelector('[data-p="'+p+'"]');if(btn)btn.classList.add('on');
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#nav button,[data-p]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+
+/* roles */
+const profiles={
+  mother:{n:'Amina Wanjiku',r:'Expectant mother · 34 weeks · Narok',i:'AW',c:'#c75d7a'},
+  chw:{n:'Grace Cherono',r:'Community health worker',i:'GC',c:'#2f7d78'},
+  midwife:{n:'Sister Faith',r:'Midwife · Aitong dispensary',i:'SF',c:'#7d2e46'},
+  family:{n:'Daniel (husband)',r:'Family contact',i:'DA',c:'#7a5a2a'}
+};
+document.querySelectorAll('#roleSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const p=profiles[b.dataset.r];whoName.textContent=p.n;whoRole.textContent=p.r;av.textContent=p.i;av.style.background=p.c;
+}));
+
+/* mood check-in */
+const moodResponses={
+  good:{cls:'',title:'Good to hear 🙂',body:'Keep up whatever\'s been helping — rest, movement, connecting with people you trust. Your weekly wellbeing check-in stays on your Daily Routine.'},
+  worried:{cls:'warn',title:'That sounds like a lot to carry',body:'Anxiety in pregnancy is common and treatable. Try a short breathing pause, and consider joining a Mama Circle this week — hearing from other mothers often helps more than advice does.'},
+  low:{cls:'warn',title:'Thank you for sharing that',body:'Feeling low most days for two weeks or more is worth talking through with your midwife or a counsellor — not because something is wrong with you, but because support helps recovery. Booking a tele-counselling call is a good next step.'},
+  tired:{cls:'warn',title:'Rest matters as much as sleep',body:'Persistent exhaustion can be physical (anaemia, poor sleep) or emotional — often both. Mention it at your next antenatal visit, and try to protect one rest period today.'},
+  disconnected:{cls:'warn',title:'This is more common than it feels',body:'Many mothers feel distant from a pregnancy at times, especially with stress, past loss, or exhaustion. It doesn\'t mean you won\'t bond with your baby. Talking to a counsellor or trusted CHW can help you understand what\'s going on.'},
+  crisis:{cls:'emergency',title:'Your safety comes first',body:'Thoughts of harming yourself or your baby need immediate support — please use Emergency Help now, call 999/112, or reach a trusted person right away. This is a medical situation, not a failure on your part.'}
+};
+function moodCheck(k){
+  const r=moodResponses[k];const out=document.getElementById('moodOut');out.style.display='block';
+  const color=r.cls==='emergency'?'var(--emergency)':(r.cls==='warn'?'var(--warn)':'var(--safe)');
+  out.style.borderColor=color;
+  out.innerHTML=`<h4 style="margin-bottom:6px;color:${color}">${r.title}</h4><p class="muted">${r.body}</p>`+
+    (k==='crisis'?'<button class="btn btn-d" style="margin-top:10px" onclick="sosNow()">🆘 Get help now</button>':'<button class="btn btn-o" style="margin-top:10px" onclick="go(\'wellbeing\')">See support & recovery options ↓</button>');
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* payments tabs */
+document.querySelectorAll('#paySeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#paySeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const on=b.dataset.pay==='online';
+  document.getElementById('payOnline').style.display=on?'block':'none';
+  document.getElementById('payOffline').style.display=on?'none':'block';
+}));
+
+/* ===== LIVE CONFIG — edit these before presenting ===== */
+const CONFIG={
+  waEmergencyNumber:'254700000000',   // WhatsApp number for midwife/dispatch alerts (no + or leading 0)
+  waGeneralNumber:'254700000000',     // WhatsApp number for general enquiries (floating button)
+  emergencyCallNumber:'999'           // Kenya emergency line (also try 112)
+};
+let sosLoc=null;
+
+/* SOS — live geolocation + WhatsApp/call deep links */
+function sosNow(){
+  document.getElementById('sosModal').classList.add('on');
+  document.querySelectorAll('#sosSteps .sos-step').forEach(s=>s.classList.remove('done','wait'));
+  document.getElementById('sosSteps').children[0].classList.add('wait');
+  document.getElementById('sosLoc').textContent='📍 Locating you…';
+  sosLoc=null;
+
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      sosLoc={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:Math.round(pos.coords.accuracy)};
+      document.getElementById('sosLoc').innerHTML=`📍 Live location captured — accurate to ~${sosLoc.acc}m<br><a href="https://maps.google.com/?q=${sosLoc.lat},${sosLoc.lng}" target="_blank" rel="noopener">${sosLoc.lat.toFixed(5)}, ${sosLoc.lng.toFixed(5)} — open in Maps ↗</a>`;
+      stepDispatch();
+    }, err=>{
+      document.getElementById('sosLoc').textContent='📍 Location unavailable ('+err.message+') — approximate location (Narok, Kenya) will be used instead.';
+      stepDispatch();
+    }, {enableHighAccuracy:true,timeout:6000});
+  } else {
+    document.getElementById('sosLoc').textContent='📍 Location not supported on this device — approximate location will be used.';
+    stepDispatch();
+  }
+}
+function stepDispatch(){
+  const steps=[...document.querySelectorAll('#sosSteps .sos-step')];
+  steps[0].classList.remove('wait');steps[0].classList.add('done');
+  let i=1;
+  const run=()=>{
+    if(i>0)steps[i-1].classList.remove('wait');
+    if(i>=steps.length)return;
+    steps[i].classList.add('wait');
+    setTimeout(()=>{steps[i].classList.remove('wait');steps[i].classList.add('done');i++;run();},650);
+  };
+  run();
+}
+function closeSOS(){document.getElementById('sosModal').classList.remove('on');}
+function waLink(number,text){return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;}
+function openWA(kind){
+  const who=(typeof whoName!=='undefined'&&whoName.textContent)?whoName.textContent:'a mother on Maternal Support Network';
+  const locTxt=sosLoc?`https://maps.google.com/?q=${sosLoc.lat},${sosLoc.lng}`:'location pending — please call';
+  let number,text;
+  if(kind==='sos'){
+    number=CONFIG.waEmergencyNumber;
+    text=`🆘 MATERNAL EMERGENCY — Maternal Support Network alert\nMother: ${who}\nTime: ${new Date().toLocaleString('en-GB')}\nLocation: ${locTxt}\nPlease dispatch transport / respond immediately.`;
+  } else if(kind==='visits'){
+    number=CONFIG.waGeneralNumber;
+    const data=buildScheduleData();
+    const next=data.find(v=>v.diffDays>=0);
+    text=`📅 My antenatal visit schedule — Maternal Support Network\n`+
+      data.map(v=>`${v.diffDays<0?'✓':'•'} ${v.label}: ${fmtDate(v.date)} (wk ${v.week})`).join('\n')+
+      (next?`\n\n➡️ Next visit: ${next.label} — ${fmtDate(next.date)}, in ${next.diffDays} day${next.diffDays!==1?'s':''}.`:'\n\nAll scheduled visits complete.')+
+      `\n\nPlease remind me a day before each one 🙏`;
+  } else {
+    number=CONFIG.waGeneralNumber;
+    text=`Hi Maternal Support Network 👋 I'd like to know more about the app / register for antenatal support.`;
+  }
+  window.open(waLink(number,text),'_blank');
+  return false;
+}
+document.getElementById('sosCallBtn').href='tel:'+CONFIG.emergencyCallNumber;
+document.getElementById('sosModal').addEventListener('click',e=>{if(e.target.id==='sosModal')closeSOS();});
+
+/* ===== LIVE ANC VISIT SCHEDULE & REMINDERS ===== */
+const ANC_SCHEDULE=[
+  {label:'Contact 1 — First antenatal visit',week:12,note:'Register, HIV/syphilis test, iron & folate start, danger-sign education'},
+  {label:'Contact 2',week:20,note:'Anomaly check, tetanus dose, malaria prevention (IPTp)'},
+  {label:'Contact 3',week:26,note:'Growth check, second IPTp dose, birth-plan discussion'},
+  {label:'Contact 4',week:30,note:'Blood pressure & anaemia screen, third IPTp dose'},
+  {label:'Contact 5',week:34,note:'Baby position check, danger-sign refresher, finance check-in'},
+  {label:'Contact 6',week:36,note:'Fourth IPTp dose, birth-preparedness finalised'},
+  {label:'Contact 7',week:38,note:'Presentation & wellbeing check'},
+  {label:'Contact 8',week:40,note:'Final check before due date — facility & transport confirmed'}
+];
+const PREG={currentWeek:34}; // demo mother is 34 weeks along today — matches her profile
+function lmpDate(){const d=new Date();d.setDate(d.getDate()-PREG.currentWeek*7);return d;}
+function dateForWeek(week){const d=new Date(lmpDate());d.setDate(d.getDate()+week*7);return d;}
+function fmtDate(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function buildScheduleData(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const data=ANC_SCHEDULE.map(v=>{
+    const date=dateForWeek(v.week);
+    const diffDays=Math.round((date-today)/86400000);
+    return {...v,date,diffDays};
+  });
+  let nextSet=false;
+  data.forEach(v=>{v.isNext=false;if(!nextSet&&v.diffDays>=0){v.isNext=true;nextSet=true;}});
+  return data;
+}
+function renderVisitModal(){
+  const data=buildScheduleData();
+  const next=data.find(v=>v.isNext);
+  document.getElementById('visitSub').textContent=`Week ${PREG.currentWeek} of pregnancy today · Kenya MOH 8-contact model`;
+  document.getElementById('visitNext').innerHTML = next
+    ? `🩺 <b>Next visit: ${next.label}</b><br>${fmtDate(next.date)} <span class="pill badge-warn" style="margin-left:4px">in ${next.diffDays} day${next.diffDays!==1?'s':''}</span>`
+    : `✅ All scheduled antenatal visits complete — watch for labour signs and keep timing contractions.`;
+  document.getElementById('visitList').innerHTML = data.map(v=>{
+    const done=v.diffDays<0;
+    const badge= done?'<span class="pill badge-good">✓ done</span>':(v.isNext?'<span class="pill badge-warn">next</span>':'<span class="pill badge-ink">upcoming</span>');
+    return `<div class="dsign"><div class="ic" style="background:${done?'#e3f0e8':'#fbeef0'}">${done?'✓':'🩺'}</div>
+      <div style="flex:1"><b>${v.label}</b> ${badge}<div class="muted" style="font-size:.8rem">${fmtDate(v.date)} · week ${v.week} · ${v.note}</div></div></div>`;
+  }).join('');
+}
+function openVisitModal(){document.getElementById('visitModal').classList.add('on');renderVisitModal();}
+function closeVisitModal(){document.getElementById('visitModal').classList.remove('on');}
+document.getElementById('visitModal').addEventListener('click',e=>{if(e.target.id==='visitModal')closeVisitModal();});
+
+function downloadICS(){
+  const data=buildScheduleData();
+  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Maternal Support Network//ANC Schedule//EN\r\n';
+  data.forEach((v,i)=>{
+    const y=v.date.getFullYear(),m=String(v.date.getMonth()+1).padStart(2,'0'),d=String(v.date.getDate()).padStart(2,'0');
+    const dtstr=`${y}${m}${d}`;
+    ics+='BEGIN:VEVENT\r\n';
+    ics+=`UID:msn-anc-${i}-${dtstr}@mamasalama\r\n`;
+    ics+=`DTSTAMP:${dtstr}T080000Z\r\n`;
+    ics+=`DTSTART;VALUE=DATE:${dtstr}\r\n`;
+    ics+=`SUMMARY:${v.label} — Antenatal visit\r\n`;
+    ics+=`DESCRIPTION:${v.note.replace(/,/g,'\\,')}\r\n`;
+    ics+='BEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\\: antenatal visit tomorrow\r\nEND:VALARM\r\n';
+    ics+='END:VEVENT\r\n';
+  });
+  ics+='END:VCALENDAR\r\n';
+  const blob=new Blob([ics],{type:'text/calendar'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mama-salama-anc-visits.ics';
+  document.body.appendChild(a);a.click();a.remove();
+}
+
+function testReminder(){
+  const btn=document.getElementById('testReminderBtn');
+  if(!('Notification' in window)){btn.textContent='Notifications not supported on this browser';return;}
+  Notification.requestPermission().then(perm=>{
+    if(perm!=='granted'){btn.textContent='🔕 Enable notifications, then try again';return;}
+    btn.textContent='⏳ Live reminder firing in 8s…';
+    setTimeout(()=>{
+      const data=buildScheduleData();const next=data.find(v=>v.isNext)||data[data.length-1];
+      new Notification('🩺 Maternal Support Network reminder',{body:`${next.label} — ${fmtDate(next.date)}, in ${next.diffDays} day(s).`});
+      btn.textContent='🔔 Test a live reminder (fires in 8s)';
+    },8000);
+  });
+}
+document.getElementById('waFloat').href=waLink(CONFIG.waGeneralNumber,"Hi Maternal Support Network 👋 I'd like to know more about the app / register for antenatal support.");
+
+/* ===== QR CODES (offline-safe, generated locally via inlined qrcode-generator lib) ===== */
+function drawQR(elId,text,size){
+  const el=document.getElementById(elId);if(!el)return;
+  const qr=qrcode(0,'M');qr.addData(text);qr.make();
+  el.innerHTML=qr.createSvgTag({cellSize:size||4,margin:2});
+}
+function initQRs(){
+  drawQR('qrEmergencyWA', waLink(CONFIG.waEmergencyNumber,'🆘 MATERNAL EMERGENCY — scanned SOS QR. Please respond and call back immediately.'), 4);
+  const genWA=waLink(CONFIG.waGeneralNumber,"Hi Maternal Support Network 👋 I'd like to know more about the app.");
+  drawQR('qrGeneralWA', genWA, 4);
+  const link=document.getElementById('qrGeneralWALink');if(link)link.href=genWA;
+}
+initQRs();
+(function initRoutineNextVisit(){
+  const el=document.getElementById('routineNextVisit');if(!el)return;
+  const next=buildScheduleData().find(v=>v.isNext);
+  el.textContent=next?`Next: ${fmtDate(next.date)} (in ${next.diffDays}d) →`:'All visits complete →';
+})();
+
+/* ===== CONTRACTION TIMER (real) ===== */
+let timing=false, startTime=0, tick=null, lastEnd=null;
+let contractions=[]; // {len, gap, startedAt}
+function toggleContraction(){
+  const btn=document.getElementById('tBtn');
+  if(!timing){
+    timing=true;startTime=Date.now();
+    btn.textContent='⏹ Contraction ended';btn.classList.remove('btn-d');btn.classList.add('btn-t');
+    document.getElementById('tState').textContent='Contraction in progress…';
+    tick=setInterval(updateRing,200);
+  } else {
+    timing=false;clearInterval(tick);
+    const len=Math.round((Date.now()-startTime)/1000);
+    const gap=lastEnd?Math.round((startTime-lastEnd)/1000):null;
+    contractions.push({len,gap,startedAt:new Date(startTime)});
+    lastEnd=Date.now();
+    btn.textContent='▶ Contraction started';btn.classList.remove('btn-t');btn.classList.add('btn-d');
+    document.getElementById('tState').textContent='Resting';
+    document.getElementById('ring').style.setProperty('--prog','0%');
+    document.getElementById('tDisplay').textContent='0:00';
+    renderTimer();
+  }
+}
+function updateRing(){
+  const s=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('tDisplay').textContent=fmt(s);
+  document.getElementById('ring').style.setProperty('--prog',Math.min(100,s/90*100)+'%');
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function renderTimer(){
+  document.getElementById('sCount').textContent=contractions.length;
+  const lens=contractions.map(c=>c.len);
+  const gaps=contractions.map(c=>c.gap).filter(g=>g!=null);
+  document.getElementById('sAvgLen').textContent=lens.length?fmt(Math.round(lens.reduce((a,b)=>a+b,0)/lens.length)):'—';
+  document.getElementById('sAvgGap').textContent=gaps.length?fmt(Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)):'—';
+  // rows (most recent first, max 6)
+  const rows=contractions.slice(-6).reverse().map((c,i)=>{
+    const n=contractions.length-i;
+    return `<tr><td>${n}</td><td>${fmt(c.len)}</td><td>${c.gap!=null?fmt(c.gap):'—'}</td><td>${c.startedAt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</td></tr>`;
+  }).join('');
+  document.getElementById('contractRows').innerHTML=rows||'<tr><td colspan="4" class="muted">No contractions timed yet.</td></tr>';
+  // 5-1-1 advice
+  const adv=document.getElementById('advice');const card=document.getElementById('adviceCard');
+  const recent=contractions.slice(-3);
+  const avgGap=gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:9999;
+  const avgLen=lens.length?lens.reduce((a,b)=>a+b,0)/lens.length:0;
+  if(contractions.length>=3 && avgGap<=300 && avgLen>=45){
+    card.style.borderColor='var(--emergency)';card.style.background='#fdf3f3';
+    adv.innerHTML='<b style="color:var(--emergency)">It may be time to go to the facility.</b><br>Your contractions are close together (about 5 minutes or less apart) and lasting around a minute. Contact your midwife and arrange transport now. Use Emergency Help if you cannot reach anyone.'+
+      '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-d" onclick="sosNow()">🆘 Emergency Help</button><button class="btn btn-t" onclick="return openWA(\'sos\')">💬 WhatsApp midwife</button></div>';
+  } else if(contractions.length>=3 && avgGap<=600){
+    card.style.borderColor='var(--warn)';card.style.background='#fdf7ec';
+    adv.innerHTML='<b style="color:var(--warn)">Labour may be progressing.</b><br>Keep timing, stay hydrated, and let your midwife know your contractions are getting regular. Prepare your bag and transport.';
+  } else {
+    card.style.borderColor='var(--line)';card.style.background='var(--card)';
+    adv.innerHTML='Early stage. Keep timing each contraction. The 5-1-1 guide: about <b>5 minutes apart</b>, lasting <b>1 minute</b>, for <b>1 hour</b> often means it\'s time to go — but always follow your own midwife\'s advice, and use Emergency Help for any danger sign.';
+  }
+}
+function resetTimer(){
+  timing=false;if(tick)clearInterval(tick);contractions=[];lastEnd=null;
+  document.getElementById('tDisplay').textContent='0:00';document.getElementById('tState').textContent='Ready';
+  document.getElementById('ring').style.setProperty('--prog','0%');
+  const btn=document.getElementById('tBtn');btn.textContent='▶ Contraction started';btn.classList.remove('btn-t');btn.classList.add('btn-d');
+  renderTimer();
+}
+
+/* savings planner */
+function planSavings(){
+  const w=Math.max(1,+document.getElementById('finWeeks').value||1);
+  const t=Math.max(0,+document.getElementById('finTarget').value||0);
+  const perWeek=Math.ceil(t/w/10)*10;
+  const perDay=Math.ceil(perWeek/7);
+  const out=document.getElementById('planOut');out.style.display='block';
+  out.innerHTML=`<div style="padding:14px;background:#fff;border-radius:11px;border:1px solid var(--line)">
+    <p style="font-size:.92rem;margin-bottom:8px">To reach <b>KES ${t.toLocaleString()}</b> in <b>${w} week${w>1?'s':''}</b>, aim to save about:</p>
+    <div class="grid g2"><div class="stat"><div class="n">KES ${perWeek.toLocaleString()}</div><div class="l">per week</div></div>
+    <div class="stat"><div class="n">KES ${perDay.toLocaleString()}</div><div class="l">per day</div></div></div>
+    <p class="muted" style="font-size:.8rem;margin-top:10px">Tip: set this aside in a SACCO or chama birth-savings plan, and register for SHA/SHIF so most facility costs are already covered — your fund is then mainly for transport, supplies and a buffer.</p></div>`;
+}
+
+/* midwife patients */
+const pats=[
+  ['Amina W.',34,'high','5 days','On track'],
+  ['Mary N.',28,'low','2 weeks','On track'],
+  ['Joyce K.',39,'high','tomorrow','Watch — anaemia'],
+  ['Faith C.',12,'low','3 days','New ANC'],
+  ['Esther M.',40,'high','OVERDUE','⚠ Follow up now'],
+  ['Naomi T.',22,'low','1 week','On track']
+];
+patRows.innerHTML=pats.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td><span class="pill ${p[2]==='high'?'badge-bad':'badge-good'}">${p[2]}</span></td><td>${p[3]}</td><td>${p[4].includes('⚠')||p[4].includes('Watch')?'<span class="pill badge-warn">'+p[4]+'</span>':p[4]}</td></tr>`).join('');
+
+/* agent sim */
+const con=document.getElementById('console');
+const agents=document.querySelectorAll('#flow .agent');
+let running=false;
+function aline(h){const d=document.createElement('div');d.innerHTML=h;con.appendChild(d);con.scrollTop=con.scrollHeight;}
+function setState(k,s){agents.forEach(a=>{if(a.dataset.k===k){a.classList.remove('active','done');a.classList.add(s);}});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function runSim(){
+  if(running)return;running=true;runBtn.textContent='● running…';
+  con.innerHTML='';agents.forEach(a=>a.classList.remove('active','done'));
+  const t=()=>new Date().toLocaleTimeString('en-GB',{hour12:false});
+  aline(`<span class="t">[${t()}] // Incoming: USSD emergency from Amina W., 34 wks, Narok — "bleeding"</span>`);await wait(450);
+  setState('listener','active');aline(`<span class="a">LISTENER</span> receiving alert (USSD, no internet) + locating…`);await wait(800);
+  aline(`<span class="g">  ✓ identity matched · GPS approx · preferred language: Swahili</span>`);
+  aline(`<span class="t">  → HUNT handoff to TRIAGE</span>`);setState('listener','done');await wait(600);
+  setState('triage','active');aline(`<span class="a">TRIAGE</span> screening reported danger signs…`);await wait(850);
+  aline(`<span class="w">  ⚠ "bleeding" = red-flag obstetric danger sign · urgency = CRITICAL</span>`);
+  aline(`<span class="pause">  ⛔ GUARD: no automated diagnosis · clinical decision → PRIDE pause</span>`);
+  aline(`<span class="w">  ⏸ paging on-call midwife (Sister Faith) to confirm…</span>`);await wait(1400);
+  aline(`<span class="g">  ✓ midwife confirms: dispatch transport + alert facility now</span>`);setState('triage','done');await wait(600);
+  setState('coord','active');aline(`<span class="a">COORDINATOR</span> dispatching nearest m-mama driver + pre-alerting facility…`);await wait(850);
+  aline(`<span class="g">  ✓ driver en route (ETA 9 min) · Narok facility ready · ECCIF emergency flagged</span>`);setState('coord','done');await wait(600);
+  setState('companion','active');aline(`<span class="a">COMPANION</span> guiding mother + family in Swahili (voice + SMS)…`);await wait(800);
+  aline(`<span class="g">  ✓ calm instructions sent · 3 family contacts notified · stay-safe steps voiced</span>`);setState('companion','done');await wait(600);
+  setState('recorder','active');aline(`<span class="a">RECORDER</span> logging under OASIS · updating midwife record…`);await wait(800);
+  aline(`<span class="g">  ✓ encrypted in-country · audit trail + reasoning saved for review</span>`);setState('recorder','done');await wait(400);
+  aline(`<span class="t">[${t()}] // Mother reached care in time · case handed to facility team.</span>`);
+  runBtn.textContent='▶ Simulate an emergency';running=false;
+}
+function resetSim(){con.innerHTML='<span class="t">// Maternal Support Network care engine ready. Press Run.</span>';agents.forEach(a=>a.classList.remove('active','done'));}
+</script>
+</body>
+</html>
